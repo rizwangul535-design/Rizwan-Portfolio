@@ -1,4 +1,4 @@
-﻿import React from "react";
+import React from "react";
 import { motion } from "framer-motion";
 import { FiExternalLink, FiGithub, FiEdit3, FiTrash2 } from "react-icons/fi";
 
@@ -6,11 +6,11 @@ export const ProjectCard = ({ project, isAdmin, onEdit, onDelete }) => {
   return (
     <motion.div
       initial={{ opacity: 0, y: 30 }}
-      animate={{ opacity: 1, y: 0 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
       whileHover={{ y: -8 }}
       transition={{ type: "spring", stiffness: 300, damping: 20 }}
-      id="project"
-      className="relative flex flex-col h-full rounded-2xl bg-[#0b0f24] hover:bg-[#0e132c] border border-zinc-800/80 hover:border-indigo-500/50 overflow-hidden shadow-2xl transition-all duration-300 group"
+      className="relative flex flex-col h-full rounded-2xl bg-[#0b0f24] hover:bg-[#0e132c] border border-zinc-800/80 hover:border-indigo-500/50 overflow-hidden shadow-2xl transition-colors duration-300 group portfolio-project-card"
     >
       <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
@@ -44,6 +44,8 @@ export const ProjectCard = ({ project, isAdmin, onEdit, onDelete }) => {
           </div>
         )}
         <img
+          loading="lazy"
+          decoding="async"
           src={project.image}
           alt={project.title}
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
@@ -105,3 +107,4 @@ export const ProjectCard = ({ project, isAdmin, onEdit, onDelete }) => {
 };
 
 export default ProjectCard;
+

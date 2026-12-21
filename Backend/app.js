@@ -12,9 +12,6 @@ import { connectionDB } from "./config/db.js";
 
 const app = express();
 
-// Trust Render / reverse proxy headers (required for express-rate-limit)
-app.set("trust proxy", 1);
-
 const allowedOrigins = (process.env.FRONTEND_URL || "http://localhost:5173")
   .split(",")
   .map((o) => o.trim().replace(/\/$/, ""))
