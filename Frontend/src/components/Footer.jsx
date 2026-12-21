@@ -1,7 +1,7 @@
-import React from "react";
+﻿import React from "react";
 import { motion } from "framer-motion";
 import { FaInstagram, FaLinkedinIn, FaTiktok, FaGlobe, FaGithub, FaEnvelope, FaPhone } from "react-icons/fa";
-import logo from "../assets/image/portfolio-logo.png"; // Falls back to logo or custom avatar
+import logo from "../assets/image/logo.png"; // Falls back to logo or custom avatar
 
 export const Footer = () => {
   const links = [
@@ -139,4 +139,3 @@ export const Footer = () => {
 };
 
 export default Footer;
-

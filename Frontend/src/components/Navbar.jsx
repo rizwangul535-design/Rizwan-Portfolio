@@ -1,57 +1,133 @@
-import { useState } from "react";
-import { FiArrowUpRight, FiMenu, FiX } from "react-icons/fi";
-import logo from "../assets/image/portfolio-logo.png";
+﻿import { useState } from "react";
+import logo from "../assets/image/logo.png";
 
-const links = [
-  ["#home", "Home"],
-  ["#about", "About"],
-  ["#skills", "Skills"],
-  ["#services", "Services"],
-  ["#projects", "Projects"],
-  ["#contact", "Contact"],
-];
-
-export default function Header() {
+const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <header className="portfolio-header sticky top-0 z-50" onKeyDown={(event) => {
-      if (event.key === "Escape" && isOpen) {
-        setIsOpen(false);
-        event.currentTarget.querySelector("button")?.focus();
-      }
-    }}>
-      <div className="portfolio-scroll-progress" aria-hidden="true" />
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-5 px-5 py-3 sm:px-8">
-        <a href="#home" onClick={() => setIsOpen(false)} className="flex items-center gap-3 font-semibold text-white">
-          <img src={logo} alt="" className="h-9 w-9 object-contain" />
-          Rizwan Ullah
-        </a>
-        <nav aria-label="Main navigation" className="hidden items-center gap-6 lg:flex">
-          {links.map(([href, label]) => <a key={href} href={href} className="portfolio-nav-link">{label}</a>)}
-        </nav>
-        <a href="#contact" className="portfolio-action hidden lg:inline-flex">
-          Let’s talk <FiArrowUpRight aria-hidden="true" />
-        </a>
+    <header className="sticky top-0 z-50 bg-slate-950 text-white">
+      <div className="flex items-center justify-between px-5 md:px-10 py-4">
+
+        {/* Logo */}
+        <div>
+          <img
+            src={logo}
+            alt="Logo"
+            className="w-16 md:w-20 animate-spin-y"
+          />
+        </div>
+
+        {/* Desktop Navigation */}
+        <div className="hidden md:block">
+          <nav className="flex gap-12">
+            <a href="#" className="nav-link">
+              Home
+            </a>
+            <a href="#services" className="nav-link">
+              Service
+            </a>
+            <a href="#about" className="nav-link">
+              About
+            </a>
+            <a href="#skills" className="nav-link">
+              Skills
+            </a>
+            <a href="#project" className="nav-link">
+              Project
+            </a>
+            <a href="#contact" className="nav-link">
+              Contact
+            </a>
+            <a href="#footer" className="nav-link">
+              Footer
+            </a>
+          </nav>
+        </div>
+
+        {/* Desktop Button */}
+        <div className="hidden md:flex items-center">
+          <a
+            href="#contact"
+            className="px-5 py-2 rounded-full bg-gradient-to-r from-sky-400 to-sky-500 text-white font-bold hover:scale-105 transition duration-300"
+          >
+            Contact Me
+          </a>
+        </div>
+
+        {/* Mobile Menu Button */}
         <button
-          type="button"
-          aria-label={isOpen ? "Close navigation" : "Open navigation"}
-          aria-expanded={isOpen}
-          aria-controls="mobile-navigation"
-          className="portfolio-action inline-flex lg:hidden"
+          className="md:hidden flex flex-col gap-1.5"
           onClick={() => setIsOpen(!isOpen)}
         >
-          {isOpen ? <FiX aria-hidden="true" /> : <FiMenu aria-hidden="true" />}
+          <span className="w-6 h-[3px] bg-white"></span>
+          <span className="w-6 h-[3px] bg-white"></span>
+          <span className="w-6 h-[3px] bg-white"></span>
         </button>
       </div>
-      <nav id="mobile-navigation" aria-label="Mobile navigation" hidden={!isOpen} className="portfolio-mobile-nav lg:hidden">
-        {links.map(([href, label]) => (
-          <a key={href} href={href} className="portfolio-nav-link" onClick={() => setIsOpen(false)}>{label}</a>
-        ))}
-      </nav>
+
+      {/* Mobile Navigation */}
+      <div
+        className={`md:hidden bg-slate-950 overflow-hidden transition-all duration-300 ${
+          isOpen ? "max-h-[500px] py-5" : "max-h-0"
+        }`}
+      >
+        <nav className="flex flex-col items-center gap-5">
+          <a href="#" onClick={() => setIsOpen(false)} className="nav-link">
+            Home
+          </a>
+          <a
+            href="#services"
+            onClick={() => setIsOpen(false)}
+            className="nav-link"
+          >
+            Service
+          </a>
+          <a
+            href="#about"
+            onClick={() => setIsOpen(false)}
+            className="nav-link"
+          >
+            About
+          </a>
+          <a
+            href="#skills"
+            onClick={() => setIsOpen(false)}
+            className="nav-link"
+          >
+            Skills
+          </a>
+          <a
+            href="#project"
+            onClick={() => setIsOpen(false)}
+            className="nav-link"
+          >
+            Project
+          </a>
+          <a
+            href="#contact"
+            onClick={() => setIsOpen(false)}
+            className="nav-link"
+          >
+            Contact
+          </a>
+          <a
+            href="#footer"
+            onClick={() => setIsOpen(false)}
+            className="nav-link"
+          >
+            Footer
+          </a>
+
+          <a
+            href="#contact"
+            className="px-5 py-2 rounded-full bg-gradient-to-r from-sky-400 to-sky-500 text-white font-bold"
+          >
+            Contact Me
+          </a>
+        </nav>
+      </div>
     </header>
   );
-}
+};
 
-
-
+export default Header;

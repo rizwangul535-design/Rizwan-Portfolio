@@ -1,6 +1,6 @@
-import React, { useState } from "react";
+﻿import React, { useState } from "react";
 import { Toaster } from "react-hot-toast";
-import { MotionConfig } from "framer-motion";
+import BackgroundScene from "./components/BackgroundScene";
 import Hero from "./components/Hero";
 import About from "./components/About";
 import Skills from "./components/SkillsSection";
@@ -17,34 +17,31 @@ function App() {
   const [isAdminModalOpen, setIsAdminModalOpen] = useState(false);
 
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="portfolio-shell text-white min-h-screen relative">
+    <div className="bg-[#060919] text-white min-h-screen relative overflow-x-hidden">
+      {/* Continuous 3D particle canvas layer sitting behind all sections */}
+      <BackgroundScene />
 
-        <div className="portfolio-ambient" aria-hidden="true" />
+      {/* Header and main content sitting above the background canvas */}
+      <Header />
+      <main className="relative z-10 bg-transparent">
+        <Hero />
+        <About />
+        <Skills />
+        <AIToolkit />
+        <Services />
+        <Projects />
+        <Contact />
+        <Footer />
+      </main>
 
-
-        <Header />
-        <main className="relative z-10 bg-transparent">
-          <Hero />
-          <About />
-          <Skills />
-          <AIToolkit />
-          <Services />
-          <Projects />
-          <Contact />
-          <Footer />
-        </main>
-
-        <FloatingAdminButton onClickUnlock={() => setIsAdminModalOpen(true)} />
-        <AdminUnlockModal
-          isOpen={isAdminModalOpen}
-          onClose={() => setIsAdminModalOpen(false)}
-        />
-        <Toaster position="top-right" />
-      </div>
-    </MotionConfig>
+      <FloatingAdminButton onClickUnlock={() => setIsAdminModalOpen(true)} />
+      <AdminUnlockModal
+        isOpen={isAdminModalOpen}
+        onClose={() => setIsAdminModalOpen(false)}
+      />
+      <Toaster position="top-right" />
+    </div>
   );
 }
 
 export default App;
-

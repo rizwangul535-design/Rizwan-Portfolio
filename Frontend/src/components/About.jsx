@@ -1,7 +1,8 @@
-import React, { useState, useEffect } from "react";
+﻿import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import AboutImage from "../assets/image/About image.jpeg";
 import "../index.css";
+import { AnimatedParagraph } from "@/animation/AnimatedParagraph";
 import { useAdmin } from "../context/AdminContext";
 import { portfolioAPI } from "../services/api";
 import { FiEdit3 } from "react-icons/fi";
@@ -64,10 +65,7 @@ export default function About() {
             <div className="relative w-[90%] h-[90%] bg-[#050510] rounded-[20px] z-10 flex justify-center items-center overflow-hidden">
               <img
                 src={currentAboutImg}
-                alt="Rizwan Ullah"
-                loading="lazy"
-                decoding="async"
-                onError={() => setCurrentAboutImg(AboutImage)}
+                alt="About Me"
                 className="w-full h-full object-cover rounded-[20px]"
               />
               {isAdmin && (
@@ -97,17 +95,19 @@ export default function About() {
             MERN Stack Developer
           </h2>
 
-          <div className="max-w-[600px] space-y-4 text-slate-300 leading-7">
-            <p>
-              I build <strong>web and mobile applications</strong> with MongoDB, Express,
-              React, Node.js, and React Native.
-            </p>
-            <p>
-              My work includes dashboards, e-commerce sites, management systems,
-              SaaS products, and AI-powered tools. I focus on responsive interfaces,
-              maintainable code, and performance.
-            </p>
-          </div>
+          <AnimatedParagraph
+            text="
+## About Me
+
+I'm a **MERN Stack Web Developer** and **React Native App Developer** passionate about building modern, scalable, and user-focused web and mobile applications. I specialize in **MongoDB, Express.js, React.js, Node.js, React Native, and AI-powered solutions**, transforming ideas into high-performance digital products.
+
+I enjoy developing full-stack applications including **AI platforms, SaaS products, management systems, e-commerce websites, dashboards, and custom business solutions**. My focus is on writing clean, maintainable code, optimizing performance, and creating intuitive user experiences across both web and mobile.
+
+As a continuous learner, I stay up to date with the latest technologies, AI tools, and development best practices to build innovative solutions that solve real-world problems and create meaningful impact.
+
+"
+            className="max-w-[600px] text-gray-400 leading-8"
+          />
 
           {/* INFO BOXES */}
           <div className="flex flex-wrap justify-center md:justify-start gap-6 mt-8">
@@ -152,4 +152,3 @@ export default function About() {
     </section>
   );
 }
-
